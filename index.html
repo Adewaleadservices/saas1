@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SaaS Pricing & Demo</title>
+
+  <!-- Google Tag Manager (replace GTM-XXXXXXX with your GTM ID) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-XXXXXXX');
+  </script>
+</head>
+<body>
+  <h1>SaaS Pro Plan</h1>
+  <button id="demo-btn">Book a Pro Demo</button>
+
+  <script>
+    function trackSaasEvent(eventName, params = {}) {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: eventName,
+        ...params,
+      });
+    }
+
+    document.getElementById("demo-btn").addEventListener("click", function () {
+      trackSaasEvent("demo_form_submit", {
+        plan_tier: "pro",
+        cta_location: "pricing_header",
+      });
+      alert("Demo event pushed to dataLayer!");
+    });
+  </script>
+</body>
+</html>
